@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Tic-Tac-Toe Pro</title>
+    <meta name="description" content="A stunning 3D Tic-Tac-Toe game with Leaderboard and AI.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    
+    <div class="main-layout">
+        <!-- Left Panel: Stats and Controls -->
+        <aside class="side-panel left-panel">
+            <h2>Game Stats</h2>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <span class="stat-label">Total Games</span>
+                    <span class="stat-value" id="stat-total">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Win Rate (X)</span>
+                    <span class="stat-value" id="stat-winrate">0%</span>
+                </div>
+            </div>
+            
+            <div class="panel-section">
+                <h3>Settings</h3>
+                <div class="mode-selector side-mode">
+                    <button id="btn-pvp" class="active">2 Player</button>
+                    <button id="btn-ai">vs AI</button>
+                </div>
+            </div>
+
+            <div class="controls side-controls">
+                <button id="btn-reset-stats" class="btn-secondary">Reset Leaderboard</button>
+            </div>
+        </aside>
+
+        <!-- Center: Game Board -->
+        <div class="container game-container">
+            <header>
+                <h1>Tic <span>Tac</span> Toe</h1>
+                <div class="status" id="status">Player X's Turn</div>
+            </header>
+
+            <div class="board-wrapper">
+                <div class="board" id="board">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+            </div>
+
+            <div class="controls game-controls">
+                <button id="btn-reset" class="btn-primary">Restart Game</button>
+            </div>
+        </div>
+
+        <!-- Right Panel: Leaderboard -->
+        <aside class="side-panel right-panel">
+            <h2>Leaderboard</h2>
+            <div class="leaderboard">
+                <div class="score-card player-x">
+                    <div class="score-info">
+                        <div class="score-title">Player X</div>
+                        <div class="score-subtitle">Score</div>
+                    </div>
+                    <div class="score-value" id="score-x">0</div>
+                </div>
+                
+                <div class="score-card player-o">
+                    <div class="score-info">
+                        <div class="score-title" id="label-player-o">Player O</div>
+                        <div class="score-subtitle">Score</div>
+                    </div>
+                    <div class="score-value" id="score-o">0</div>
+                </div>
+                
+                <div class="score-card draws">
+                    <div class="score-info">
+                        <div class="score-title">Draws</div>
+                        <div class="score-subtitle">Ties</div>
+                    </div>
+                    <div class="score-value" id="score-draws">0</div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal for win/draw -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <h2 id="modal-message">Player X Wins!</h2>
+            <button id="btn-play-again" class="btn-primary">Play Next Round</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
